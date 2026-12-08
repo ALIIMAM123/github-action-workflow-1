@@ -1,11 +1,36 @@
+
+# manual run workflow
+
+# name: First Workflow
+# on: workflow_dispatch
+# jobs:
+#   first_job:
+#     runs-on: ubuntu-latest
+#     steps:
+#       - name: Print Gretting
+#         run: echo "Hello World !"
+#       - name: Print Good Bye!
+#         run: echo "Done - bye! "
+#
+#
+#
+# Automatic run workflow when push to main branch
+#
+
 name: First Workflow
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
 jobs:
   first_job:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Print Gretting
-        run: echo "Hello World !"
-      - name: Print Good Bye!
-        run: echo "Done - bye! "
-        
+      - name: Print Greeting
+        run: echo "Hello World!"
+
+      - name: Print Goodbye
+        run: echo "Done - bye!"
